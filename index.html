@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14251f">
+  <meta name="description" content="The Daily Note — smart mess and room management">
+  <title>The Daily Note</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">DN</div>
+        <div><strong>The Daily Note</strong><small>Mess management</small></div>
+      </div>
+      <div class="workspace-label" data-i18n="workspace">WORKSPACE</div>
+      <nav>
+        <button class="nav-link active" data-page="dashboard"><span>▦</span><b data-i18n="dashboard">Dashboard</b></button>
+        <button class="nav-link" data-page="members"><span>♙</span><b data-i18n="members">Members</b></button>
+        <button class="nav-link" data-page="meals"><span>▤</span><b data-i18n="meals">Meal entries</b></button>
+        <button class="nav-link" data-page="transactions"><span>⇄</span><b data-i18n="transactions">Transactions</b></button>
+        <button class="nav-link" data-page="reports"><span>▥</span><b data-i18n="reports">Reports & backup</b></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-note"><span class="status-dot"></span><span data-i18n="localMode">Local demo mode</span></div>
+        <small data-i18n="localNote">Data is saved on this device.</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Menu">☰</button>
+        <div><div class="eyebrow" data-i18n="workspaceName">MESS WORKSPACE</div><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions">
+          <button class="lang-toggle" id="langBtn">বাংলা</button>
+          <div class="avatar" title="Demo user">A</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row">
+          <div><h2 data-i18n="overview">Your mess, in one view.</h2><p data-i18n="overviewSub">A clear snapshot of meals, money and members.</p></div>
+          <div class="month-chip" id="currentMonth"></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span data-i18n="totalMembers">Total members</span><span class="stat-icon green">♙</span></div><strong id="statMembers">0</strong><small data-i18n="activePeople">People in your mess</small></article>
+          <article class="stat-card"><div class="stat-top"><span data-i18n="totalMeals">Total meals</span><span class="stat-icon blue">▤</span></div><strong id="statMeals">0</strong><small data-i18n="mealsThisMonth">Entries this month</small></article>
+          <article class="stat-card"><div class="stat-top"><span data-i18n="totalDeposits">Total deposits</span><span class="stat-icon purple">↗</span></div><strong id="statDeposits">৳0</strong><small data-i18n="moneyAdded">Money added this month</small></article>
+          <article class="stat-card"><div class="stat-top"><span data-i18n="totalExpenses">Total expenses</span><span class="stat-icon orange">↘</span></div><strong id="statExpenses">৳0</strong><small data-i18n="moneySpent">Money spent this month</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><h3 data-i18n="financialSnapshot">Financial snapshot</h3><p data-i18n="financialSub">Current month overview</p></div><span class="pill" data-i18n="thisMonth">This month</span></div>
+            <div class="balance-line"><span data-i18n="availableBalance">Available balance</span><strong id="balance">৳0</strong></div>
+            <div class="meter"><span id="expenseMeter"></span></div>
+            <div class="legend"><span><i class="legend-dot deposit-dot"></i><span data-i18n="deposits">Deposits</span> <b id="depositLegend">৳0</b></span><span><i class="legend-dot expense-dot"></i><span data-i18n="expenses">Expenses</span> <b id="expenseLegend">৳0</b></span></div>
+          </article>
+          <article class="panel quick-panel">
+            <div class="panel-heading"><div><h3 data-i18n="quickActions">Quick actions</h3><p data-i18n="quickSub">Add a new record</p></div></div>
+            <div class="quick-actions">
+              <button class="quick-btn" data-open="member"><span>＋</span><b data-i18n="addMember">Add member</b></button>
+              <button class="quick-btn" data-open="meal"><span>＋</span><b data-i18n="addMeal">Add meal</b></button>
+              <button class="quick-btn" data-open="deposit"><span>＋</span><b data-i18n="addDeposit">Add deposit</b></button>
+              <button class="quick-btn" data-open="expense"><span>＋</span><b data-i18n="addExpense">Add expense</b></button>
+            </div>
+          </article>
+        </div>
+        <article class="panel recent-panel">
+          <div class="panel-heading"><div><h3 data-i18n="recentActivity">Recent activity</h3><p data-i18n="recentSub">Latest transactions</p></div><button class="text-button" data-goto="transactions" data-i18n="viewAll">View all →</button></div>
+          <div id="recentList" class="table-wrap"></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-members">
+        <div class="page-intro"><div><h2 data-i18n="membersTitle">Members</h2><p data-i18n="membersSub">Manage the people sharing this mess.</p></div><button class="primary-btn" data-open="member">＋ <span data-i18n="addMember">Add member</span></button></div>
+        <article class="panel"><div id="membersTable" class="table-wrap"></div></article>
+      </section>
+
+      <section class="page" id="page-meals">
+        <div class="page-intro"><div><h2 data-i18n="mealTitle">Meal entries</h2><p data-i18n="mealSub">Record daily meals for each member.</p></div><button class="primary-btn" data-open="meal">＋ <span data-i18n="addMeal">Add meal</span></button></div>
+        <article class="panel"><div id="mealsTable" class="table-wrap"></div></article>
+      </section>
+
+      <section class="page" id="page-transactions">
+        <div class="page-intro"><div><h2 data-i18n="transactionsTitle">Transactions</h2><p data-i18n="transactionsSub">Track deposits and shared expenses.</p></div><div class="button-row"><button class="secondary-btn" data-open="deposit">＋ <span data-i18n="deposit">Deposit</span></button><button class="primary-btn" data-open="expense">＋ <span data-i18n="expense">Expense</span></button></div></div>
+        <article class="panel"><div id="transactionsTable" class="table-wrap"></div></article>
+      </section>
+
+      <section class="page" id="page-reports">
+        <div class="page-intro"><div><h2 data-i18n="reportsTitle">Reports & backup</h2><p data-i18n="reportsSub">Export your records or keep a backup copy.</p></div></div>
+        <div class="report-grid">
+          <article class="panel report-card"><div class="report-icon">▦</div><h3 data-i18n="excelReport">Excel-compatible report</h3><p data-i18n="excelSub">Download members, meals and transactions as CSV files that open in Excel.</p><button class="primary-btn" id="csvBtn" data-i18n="downloadCsv">Download CSV reports</button></article>
+          <article class="panel report-card"><div class="report-icon">▤</div><h3 data-i18n="pdfReport">PDF statement</h3><p data-i18n="pdfSub">Create a clean printable statement from the current records.</p><button class="secondary-btn" id="pdfBtn" data-i18n="printPdf">Print / Save as PDF</button></article>
+          <article class="panel report-card"><div class="report-icon">☁</div><h3 data-i18n="dataBackup">Data backup</h3><p data-i18n="backupSub">Export a JSON backup or restore a previously saved backup file.</p><button class="primary-btn" id="backupBtn" data-i18n="downloadBackup">Download backup</button><label class="upload-btn"><span data-i18n="restoreBackup">Restore backup</span><input type="file" id="restoreInput" accept=".json"></label></article>
+        </div>
+        <div class="notice"><strong data-i18n="syncNoteTitle">About online backup</strong><p data-i18n="syncNote">This starter version stores data locally in this browser. Shared live sync, cloud backup and secure member/admin accounts require connecting a backend such as Supabase or Firebase before real-world use.</p></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="recordDialog">
+    <form id="recordForm" method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow" data-i18n="newRecord">NEW RECORD</div><h2 id="dialogTitle">Add member</h2></div><button type="button" class="close-btn" id="closeDialog">×</button></div>
+      <div id="formFields" class="form-fields"></div>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelDialog" data-i18n="cancel">Cancel</button><button type="submit" class="primary-btn" data-i18n="saveRecord">Save record</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
